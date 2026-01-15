@@ -7,17 +7,39 @@ const messageSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-    receiverId: {
+    chatId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "Chat",
       required: true,
     },
     text: {
       type: String,
     },
-    image: {
-      type: String,
+    file: {
+      type: String, // URL to the uploaded file
     },
+    fileType: {
+      type: String, // 'image', 'video', 'audio', 'document', etc.
+    },
+    reactions: [
+      {
+        userId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
+          required: true,
+        },
+        emoji: {
+          type: String,
+          required: true,
+        },
+      },
+    ],
+    readBy: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
   { timestamps: true }
 );
