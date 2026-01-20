@@ -15,4 +15,19 @@ export default defineConfig({
   define: {
     global: 'window',
   },
+  server: {
+    proxy: {
+      "/api": {
+        target: "https://chat-application-backend-chat-api-01.onrender.com",
+        changeOrigin: true,
+        secure: false,
+      },
+      "/socket.io": {
+        target: "https://chat-application-backend-chat-api-01.onrender.com",
+        changeOrigin: true,
+        secure: false,
+        ws: true,
+      },
+    },
+  },
 })

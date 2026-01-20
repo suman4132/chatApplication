@@ -28,7 +28,7 @@ export const useChatStore = create((set, get) => ({
     set({ isChatsLoading: true });
     try {
       const res = await axiosInstance.get("/messages/users"); // This endpoint now returns chats
-      set({ chats: res.data });
+      set({ chats: Array.isArray(res.data) ? res.data : [] });
     } catch (error) {
       toast.error(error.response.data.message);
     } finally {
